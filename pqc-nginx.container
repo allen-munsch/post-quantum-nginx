@@ -1,0 +1,22 @@
+[Unit]
+Description=NGINX with Post-Quantum TLS (X25519MLKEM768)
+
+[Container]
+Image=localhost/pqc-nginx
+ContainerName=pqc-nginx
+PublishPort=443:443
+PublishPort=80:80
+
+# Mount Let's Encrypt certs — adjust paths for your domain
+Volume=/etc/letsencrypt/live/%H/fullchain.pem:/etc/nginx/ssl/server.crt:ro
+Volume=/etc/letsencrypt/live/%H/privkey.pem:/etc/nginx/ssl/server.key:ro
+
+# Auto-update: pull and restart on new image
+AutoUpdate=registry
+
+[Service]
+Restart=always
+TimeoutStartSec=30
+
+[Install]
+WantedBy=default.target

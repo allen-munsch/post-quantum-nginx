@@ -1,0 +1,3 @@
+# Ignore built images and podman artifacts
+*.tar
+*.tar.gz
